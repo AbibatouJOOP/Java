@@ -1,20 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<web-app
-        version="4.0"
-        xmlns="http://xmlns.jcp.org/xml/ns/javaee"
-        xmlns:javaee="http://xmlns.jcp.org/xml/ns/javaee"
-        xmlns:xml="http://www.w3.org/XML/1998/namespace"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
-  <display-name>Archetype Created Web Application</display-name>
+<web-app version="4.0"
+         xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
 
+  <display-name>Gestion Location</display-name>
+
+  <!-- si tu veux configurer sans @WebServlet -->
   <servlet>
     <servlet-name>UtilisateurServlet</servlet-name>
-    <servlet-class>src.main.java.sn.groupeisi.servlets.UtilisateurServlet</servlet-class>
+    <servlet-class>sn.groupeisi.servlets.UtilisateurServlet</servlet-class>
   </servlet>
 
-  <!--   <servlet-mapping>
-         <servlet-name>PersonneServlet</servlet-name>
-         <url-pattern>/personne</url-pattern>
-     </servlet-mapping>-->
+  <!--<servlet-mapping>
+    <servlet-name>UtilisateurServlet</servlet-name>
+    <url-pattern>/utilisateur</url-pattern>
+  </servlet-mapping> -->
+
 </web-app>

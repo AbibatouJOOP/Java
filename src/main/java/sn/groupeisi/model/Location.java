@@ -23,10 +23,21 @@ public class Location {
     private Date dateFin;
     @ManyToOne
     @JoinColumn(name = "locataire_id")
+    @ToString.Exclude
     private Locataire locataire;
     @ManyToOne
     @JoinColumn(name = "unite_id")
+    @ToString.Exclude
     private UniteDeLocation unite;
     @OneToMany(mappedBy = "location")
+    @ToString.Exclude
     private List<Paiement> paiements;
+
+    public Location(Date dateDebut, Date dateFin, Locataire locataire, UniteDeLocation unite) {
+        this.dateDebut = dateDebut;
+        this.dateFin = dateFin;
+        this.locataire = locataire;
+        this.unite = unite;
+    }
+
 }

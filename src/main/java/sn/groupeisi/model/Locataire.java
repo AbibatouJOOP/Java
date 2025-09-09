@@ -20,6 +20,7 @@ public class Locataire extends Utilisateur{
     private String telephone;
 
     @OneToMany(mappedBy = "locataire")
+    @ToString.Exclude
     private List<Location> contrats;
     public Locataire(String nomComplet, String email, String password, String role, String adresse, String telephone) {
         super(nomComplet, email, password, role);

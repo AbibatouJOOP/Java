@@ -35,5 +35,12 @@ public class Immeuble {
     private Utilisateur proprietaire;
 
 
+    public Immeuble(String nom, String adresse, String description, List<String> equipements, Utilisateur proprietaire) {
+        this.nom = nom;
+        this.adresse = adresse;
+        this.description = description;
+        this.equipements = (equipements != null) ? equipements : new ArrayList<>();
+        this.proprietaire = proprietaire;
+    }
 
 }

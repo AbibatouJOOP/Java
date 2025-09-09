@@ -26,4 +26,12 @@ public class Paiement {
     @ManyToOne
     @JoinColumn(name = "location_id")
     private Location location;
+
+    public Paiement(float montantPayer, Date datePaiement, String statut, Location location) {
+        this.montantPayer = montantPayer;
+        this.datePaiement = datePaiement;
+        this.statut = statut;
+        this.location = location;
+    }
+
 }

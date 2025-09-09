@@ -1,5 +1,6 @@
 package sn.groupeisi.repository;
 
+
 import sn.groupeisi.database.JPAUtil;
 import sn.groupeisi.model.Immeuble;
 import sn.groupeisi.model.Utilisateur;
@@ -14,6 +15,13 @@ public class ImmeubleRepository {
     public ImmeubleRepository(){
 
         this.entityManager = JPAUtil.getEntityManagerFactory().createEntityManager();
+    }
+
+    public List<Immeuble> getByProprietaireId(int proprietaireId) {
+        return entityManager.createQuery(
+                        "SELECT i FROM Immeuble i WHERE i.proprietaire.id = :proprietaireId", Immeuble.class)
+                .setParameter("proprietaireId", proprietaireId)
+                .getResultList();
     }
 
 

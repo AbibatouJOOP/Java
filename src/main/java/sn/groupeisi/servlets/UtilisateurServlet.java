@@ -48,22 +48,41 @@ public class UtilisateurServlet extends HttpServlet {
     }
 
     @Override
-    protected void  doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String action= req.getParameter("action");
-        switch (action){
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String action = req.getParameter("action");
+
+        switch (action) {
             case "save":
                 String nomComplet = req.getParameter("nomComplet");
                 String email = req.getParameter("email");
                 String password = req.getParameter("password");
                 String role = req.getParameter("role");
-                // haché le mot de passe
-                String passwordHaché = BCrypt.hashpw(password, BCrypt.gensalt());
 
-                Utilisateur user = new Utilisateur(nomComplet, email, passwordHaché, role);
+                // Hachage mot de passe
+                String passwordHache = BCrypt.hashpw(password, BCrypt.gensalt());
+
+                Utilisateur user = new Utilisateur(nomComplet, email, passwordHache, role);
                 utilisateurRepository.add(user);
 
-                resp.sendRedirect("?action=list");
+                resp.sendRedirect("utilisateur?action=list");
+                break;
+
+            case "update":
+                int id = Integer.parseInt(req.getParameter("id"));
+                String nomUpdate = req.getParameter("nomComplet");
+                String emailUpdate = req.getParameter("email");
+                String roleUpdate = req.getParameter("role");
+
+                Utilisateur utilisateur = utilisateurRepository.getById(id);
+                utilisateur.setNomComplet(nomUpdate);
+                utilisateur.setEmail(emailUpdate);
+                utilisateur.setRole(roleUpdate);
+                // on ne modifie pas le mot de passe ici
+                utilisateurRepository.update(utilisateur);
+
+                resp.sendRedirect("utilisateur?action=list");
                 break;
         }
     }
+
 }
